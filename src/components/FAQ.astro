@@ -15,11 +15,11 @@ const preguntas = [
   },
   {
     q: '¿Tengo que llevar un portátil o instalar algo?',
-    a: 'No. La jornada está pensada para seguirse desde el ordenador sin instalar programas adicionales.',
+    a: 'No es obligatorio, pero si quieres participar en el CTF necesitas llevar tu ordenador con <strong>BurpSuite</strong> instalado y <strong>Kali Linux</strong>.',
   },
   {
     q: '¿Cuándo y dónde se celebra?',
-    a: 'Se celebra en La Estación de la ciencia y la tecnología, en Burgos. Más información pronto.',
+    a: 'Se celebra en La Estación de la ciencia y la tecnología, en Burgos, el 13 de enero de 2027 a las 18h. <a href="https://maps.app.goo.gl/Dh56XLSSs7FWWzbF6" target="_blank" rel="noopener">Consultar cómo llegar <img src="/assets/arrow-right.svg" alt="" aria-hidden="true" style="width: 14px; height: 14px; display: inline-block; vertical-align: middle; margin-left: 4px;" /></a>',
   },
 ];
 ---
@@ -43,7 +43,7 @@ const preguntas = [
               <img class="faq__chevron faq__chevron--down" src="/assets/chevron-down.svg" alt="" aria-hidden="true" />
               <img class="faq__chevron faq__chevron--up" src="/assets/chevron-up.svg" alt="" aria-hidden="true" />
             </summary>
-            <div class="faq__answer">{item.a}</div>
+            <div class="faq__answer" set:html={item.a}></div>
           </details>
         ))
       }
@@ -161,6 +161,27 @@ const preguntas = [
     color: var(--sds-text-default);
   }
 
+  .faq__answer :global(a) {
+    color: var(--sds-brand-text);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s var(--ease);
+  }
+
+  .faq__answer :global(a):hover {
+    color: var(--sds-brand-tertiary);
+  }
+
+  .faq__answer :global(a):focus-visible {
+    outline: 2px solid var(--sds-brand-tertiary);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+
   @media (max-width: 1100px) {
     .faq {
       padding: 76px 40px;
@@ -188,3 +209,21 @@ const preguntas = [
     }
   }
 </style>
+
+<script>
+  // Accordion: solo un elemento abierto a la vez
+  const detailsElements = document.querySelectorAll('.faq__item');
+  
+  detailsElements.forEach((details) => {
+    details.addEventListener('toggle', (event) => {
+      if (event.target?.open) {
+        // Cerrar todos los demás
+        detailsElements.forEach((otherDetails) => {
+          if (otherDetails !== details && otherDetails.open) {
+            otherDetails.open = false;
+          }
+        });
+      }
+    });
+  });
+</script>

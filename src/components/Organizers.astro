@@ -1,7 +1,7 @@
 ---
 const organizers = [
-  { num: '01', name: 'Jorge De León', org: 'Secur0 Group Burgos' },
-  { num: '02', name: 'Mario Pérez', org: 'Secur0 Group Burgos' },
+  { num: '01', name: 'Jorge De León', org: 'Secur0 Group Burgos', logo: '/assets/jorge-logo.svg' },
+  { num: '02', name: 'Mario Pérez', org: 'Secur0 Group Burgos', logo: '/assets/logo-mario.png' },
 ];
 ---
 
@@ -14,11 +14,16 @@ const organizers = [
 
     <div class="organizers__cards">
       {
-        organizers.map((person) => (
+        organizers.map((person, index) => (
           <article class="organizers__card">
-            <p class="organizers__card-label">{`COORDINACIÓN / ${person.num}`}</p>
+            <p class="organizers__card-label">{`COORDINADOR ${index + 1}`}</p>
             <h3 class="organizers__card-name">{person.name}</h3>
             <p class="organizers__card-org">{person.org}</p>
+            <img 
+              class={`organizers__card-logo ${person.name === 'Jorge De León' ? 'organizers__card-logo--white' : ''}`} 
+              src={person.logo} 
+              alt={`Logo de ${person.name}`} 
+            />
           </article>
         ))
       }
@@ -65,8 +70,8 @@ const organizers = [
   }
 
   .organizers__card {
-    background-color: var(--sds-bg-white);
-    border: 1px solid var(--sds-border-light);
+    background-color: var(--sds-bg-default);
+    border: 1px solid var(--sds-border-dark);
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -80,22 +85,34 @@ const organizers = [
     font-weight: 600;
     line-height: 18px;
     letter-spacing: 1.7px;
-    color: var(--sds-brand-text);
+    color: var(--sds-pink-light);
     white-space: nowrap;
+  }
+
+  .organizers__card-logo {
+    width: 120px;
+    height: 68px;
+    object-fit: contain;
+    object-position: center;
+    margin-top: auto;
+  }
+
+  .organizers__card-logo--white {
+    filter: brightness(0) invert(1);
   }
 
   .organizers__card-name {
     font-size: 23px;
     font-weight: 800;
     line-height: 30px;
-    color: var(--sds-text-on-light);
+    color: var(--sds-text-on-dark);
   }
 
   .organizers__card-org {
     font-size: 15px;
     font-weight: 400;
     line-height: 23px;
-    color: var(--sds-text-muted-dark);
+    color: var(--sds-text-muted-light);
   }
 
   @media (max-width: 1100px) {

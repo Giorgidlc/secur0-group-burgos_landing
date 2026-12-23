@@ -6,7 +6,12 @@
 
     <p class="footer__tagline">{`Comunidad local de ciberseguridad  ·  Burgos`}</p>
 
-    <p class="footer__mission">Iniciativa sin ánimo de lucro</p>
+    <a href="https://discord.gg/4JZgZcjwH" target="_blank" rel="noopener noreferrer" class="footer__discord" aria-label="Únete a nuestro Discord">
+      <svg class="footer__discord-icon" viewBox="0 0 127 98.3104" aria-hidden="true" focusable="false">
+        <path d="M107.581 8.23347C99.3601 4.3871 90.5699 1.59172 81.38 0C80.2514 2.04052 78.9328 4.78507 78.0237 6.96835C68.2545 5.49919 58.5753 5.49919 48.9858 6.96835C48.0769 4.78507 46.7283 2.04052 45.5896 0C36.3898 1.59172 27.5895 4.39737 19.3685 8.25384C2.78682 33.311 -1.70821 57.7457 0.539309 81.8335C11.5372 90.0464 22.1954 95.0355 32.6738 98.3003C35.261 94.7396 37.5684 90.9545 39.5561 86.9654C35.7703 85.5268 32.1444 83.7516 28.7183 81.6907C29.6272 81.0174 30.5163 80.3133 31.3752 79.5889C52.2721 89.3629 74.9771 89.3629 95.6243 79.5889C96.4934 80.3133 97.3823 81.0174 98.2813 81.6907C94.8451 83.7617 91.2092 85.5369 87.4234 86.9756C89.4112 90.9545 91.7086 94.7498 94.3057 98.3104C104.794 95.0456 115.462 90.0567 126.46 81.8335C129.097 53.9096 121.955 29.6993 107.581 8.23347ZM42.403 67.0197C36.13 67.0197 30.9856 61.1635 30.9856 54.032C30.9856 46.9005 36.0202 41.0342 42.403 41.0342C48.7861 41.0342 53.9303 46.8903 53.8205 54.032C53.8304 61.1635 48.7861 67.0197 42.403 67.0197ZM84.5965 67.0197C78.3235 67.0197 73.1791 61.1635 73.1791 54.032C73.1791 46.9005 78.2134 41.0342 84.5965 41.0342C90.9794 41.0342 96.1238 46.8903 96.0139 54.032C96.0139 61.1635 90.9794 67.0197 84.5965 67.0197Z" fill="currentColor" />
+      </svg>
+      <span>Únete a nuestro Discord</span>
+    </a>
   </div>
 </footer>
 
@@ -48,9 +53,36 @@
     white-space: pre;
   }
 
+  .footer__discord {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background-color: transparent;
+    color: var(--sds-text-on-dark);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 0.2s var(--ease);
+  }
+
+  .footer__discord:hover {
+    color: var(--sds-brand-tertiary);
+  }
+
+  .footer__discord-icon {
+    width: 24px;
+    height: 18.55px;
+    flex-shrink: 0;
+  }
+
   @media (max-width: 1100px) {
     .footer {
       padding: 26px 40px;
+    }
+    .footer__discord {
+      padding: 8px 14px;
+      font-size: 13px;
     }
   }
 
@@ -62,6 +94,10 @@
       flex-direction: column;
       align-items: flex-start;
       gap: 12px;
+    }
+    .footer__discord {
+      width: 100%;
+      justify-content: center;
     }
   }
 </style>

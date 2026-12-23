@@ -2,7 +2,7 @@
   <div class="hero__grid">
     <div class="hero__content">
       <p class="eyebrow eyebrow--on-dark">{`BURGOS   /   ENCUENTRO 01`}</p>
-      <h1 class="hero__title">Primera jornada de ciberseguridad</h1>
+      <h1 class="hero__title">Hablemos de ciberseguridad</h1>
       <p class="hero__subtitle">
         Charlas y retos CTF guiados para aprender sobre ciberseguridad y
         conocer a la comunidad local.
@@ -87,6 +87,10 @@
   .hero__cartel {
     background-color: var(--sds-bg-plum);
     padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    position: relative;
     flex: 1 0 0;
     min-width: 0;
   }
@@ -96,6 +100,11 @@
     padding: 16px;
     display: flex;
     flex-direction: column;
+    align-items: flex-start;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
   }
 
   .hero__art {
@@ -103,11 +112,16 @@
     height: 338.16px;
     overflow: hidden;
     width: 100%;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
   }
 
   .hero__art img {
     position: absolute;
-    left: 0;
+    left: 50%;
+    transform: translateX(-50%);
     top: -24px;
     width: 434px;
     height: 434px;
@@ -118,6 +132,8 @@
     background-color: var(--sds-border-light);
     height: 1px;
     width: 100%;
+    position: relative;
+    flex-shrink: 0;
     margin: 0;
     padding: 0;
   }
@@ -132,6 +148,10 @@
     letter-spacing: 1.7px;
     color: var(--sds-bg-plum);
     white-space: nowrap;
+    overflow: hidden;
+    position: relative;
+    flex-shrink: 0;
+    width: 100%;
   }
 
   @media (max-width: 1100px) {
@@ -160,6 +180,13 @@
       font-size: 44px;
       line-height: 46px;
       letter-spacing: -2px;
+    }
+    .hero__art {
+      height: 268.16px;
+    }
+    .hero__art img {
+      width: 324px;
+      height: 324px;
     }
   }
 </style>
