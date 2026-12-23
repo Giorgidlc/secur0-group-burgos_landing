@@ -1,0 +1,190 @@
+---
+const preguntas = [
+  {
+    q: '¿Necesito experiencia previa?',
+    a: 'No. El taller es de iniciación, con retos básicos y acompañamiento paso a paso.',
+    open: true,
+  },
+  {
+    q: '¿Cuánto cuesta asistir?',
+    a: 'No cuesta nada. La jornada es gratuita y abierta a todo el mundo; solo necesitas registrarte antes del evento.',
+  },
+  {
+    q: '¿Qué es un reto CTF?',
+    a: 'Un reto de seguridad informático donde hay que encontrar o desmantelar un "flag". Los CTF suelen ser competiciones de ritmo corto, en su mayoría presenciales o en línea.',
+  },
+  {
+    q: '¿Tengo que llevar un portátil o instalar algo?',
+    a: 'No. La jornada está pensada para seguirse desde el ordenador sin instalar programas adicionales.',
+  },
+  {
+    q: '¿Cuándo y dónde se celebra?',
+    a: 'Se celebra en La Estación de la ciencia y la tecnología, en Burgos. Más información pronto.',
+  },
+];
+---
+
+<section class="faq" id="faq">
+  <img class="faq__deco" src="/assets/faq-decoration.svg" alt="" aria-hidden="true" />
+
+  <div class="faq__grid">
+    <div class="faq__intro">
+      <p class="eyebrow eyebrow--on-light">05 / PREGUNTAS FRECUENTES</p>
+      <h2 class="faq__title">Antes de venir</h2>
+      <p class="faq__body">Lo esencial sobre la jornada y el taller.</p>
+    </div>
+
+    <div class="faq__list">
+      {
+        preguntas.map((item, i) => (
+          <details class="faq__item" open={item.open}>
+            <summary class="faq__question">
+              <span>{item.q}</span>
+              <img class="faq__chevron faq__chevron--down" src="/assets/chevron-down.svg" alt="" aria-hidden="true" />
+              <img class="faq__chevron faq__chevron--up" src="/assets/chevron-up.svg" alt="" aria-hidden="true" />
+            </summary>
+            <div class="faq__answer">{item.a}</div>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq {
+    position: relative;
+    background-color: var(--sds-bg-light);
+    padding: 76px var(--sds-page-padding);
+    color: var(--sds-text-default);
+    overflow: hidden;
+  }
+
+  .faq__deco {
+    position: absolute;
+    left: calc(50% - 512px);
+    top: 236.82px;
+    width: 596px;
+    height: 59.756px;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .faq__grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 76px;
+  }
+
+  .faq__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 380px;
+    flex-shrink: 0;
+  }
+
+  .faq__title {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 50px;
+    letter-spacing: -2px;
+    color: var(--sds-text-on-light);
+  }
+
+  .faq__body {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 27px;
+    color: var(--sds-text-muted-dark);
+  }
+
+  .faq__list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1 0 0;
+    min-width: 0;
+  }
+
+  .faq__item {
+    background-color: var(--sds-bg-white);
+    border: 1px solid var(--sds-border-light);
+    border-radius: 4px;
+    padding: 16px;
+  }
+
+  .faq__question {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    list-style: none;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+    color: var(--sds-text-default);
+  }
+
+  .faq__question::-webkit-details-marker {
+    display: none;
+  }
+
+  .faq__question span {
+    flex: 1 0 0;
+    min-width: 0;
+  }
+
+  .faq__chevron {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+  }
+
+  .faq__chevron--up {
+    display: none;
+  }
+
+  .faq__item[open] .faq__chevron--down {
+    display: none;
+  }
+
+  .faq__item[open] .faq__chevron--up {
+    display: block;
+  }
+
+  .faq__answer {
+    padding-top: 8px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--sds-text-default);
+  }
+
+  @media (max-width: 1100px) {
+    .faq {
+      padding: 76px 40px;
+    }
+    .faq__deco {
+      display: none;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .faq {
+      padding: 48px 24px;
+    }
+    .faq__grid {
+      flex-direction: column;
+      gap: 32px;
+    }
+    .faq__intro {
+      width: auto;
+    }
+    .faq__title {
+      font-size: 36px;
+      line-height: 40px;
+      letter-spacing: -1.5px;
+    }
+  }
+</style>

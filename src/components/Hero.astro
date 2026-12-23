@@ -1,0 +1,163 @@
+<section class="hero" id="top">
+  <div class="hero__grid">
+    <div class="hero__content">
+      <p class="eyebrow eyebrow--on-dark">{`BURGOS   /   ENCUENTRO 01`}</p>
+      <h1 class="hero__title">Primera jornada de<br />ciberseguridad</h1>
+      <p class="hero__subtitle">
+        Charlas y retos CTF guiados para aprender sobre ciberseguridad y
+        conocer a la comunidad local.
+      </p>
+
+      <div class="hero__actions">
+        <a href="#inscripcion" class="btn btn--accent">
+          Inscribirme
+          <img class="btn__icon" src="/assets/arrow-down.svg" alt="" aria-hidden="true" />
+        </a>
+        <a href="#programa" class="btn btn--ghost">Ver programa</a>
+      </div>
+
+      <p class="hero__note">{`Entrada gratuita  ·  No necesitas experiencia previa`}</p>
+    </div>
+
+    <div class="hero__cartel">
+      <div class="hero__panel">
+        <div class="hero__art">
+          <img src="/assets/pilot.svg" alt="Ilustración de la jornada: persona con casco de piloto" />
+        </div>
+        <div class="hero__sep" aria-hidden="true"></div>
+        <div class="hero__cartel-foot">
+          <span>CHARLAS + CTF</span>
+          <span>2 HORAS</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    background-color: var(--sds-bg-default);
+    padding: 64px var(--sds-page-padding);
+    color: var(--sds-text-on-dark);
+  }
+
+  .hero__grid {
+    display: flex;
+    align-items: center;
+    gap: 60px;
+  }
+
+  .hero__content {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    width: 620px;
+    flex-shrink: 0;
+  }
+
+  .hero__title {
+    font-size: 64px;
+    font-weight: 800;
+    line-height: 66px;
+    letter-spacing: -3.7px;
+    color: var(--sds-text-on-dark);
+  }
+
+  .hero__subtitle {
+    font-size: 21px;
+    font-weight: 400;
+    line-height: 32px;
+    color: var(--sds-text-muted-light);
+  }
+
+  .hero__actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .hero__note {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 22px;
+    color: var(--sds-text-muted-light);
+    white-space: pre;
+  }
+
+  .hero__cartel {
+    background-color: var(--sds-bg-plum);
+    padding: 24px;
+    flex: 1 0 0;
+    min-width: 0;
+  }
+
+  .hero__panel {
+    background-color: var(--sds-bg-light);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .hero__art {
+    position: relative;
+    height: 338.16px;
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .hero__art img {
+    position: absolute;
+    left: 0;
+    top: -24px;
+    width: 434px;
+    height: 434px;
+    max-width: none;
+  }
+
+  .hero__sep {
+    background-color: var(--sds-border-light);
+    height: 1px;
+    width: 100%;
+  }
+
+  .hero__cartel-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 1.7px;
+    color: var(--sds-bg-plum);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 1100px) {
+    .hero {
+      padding: 64px 40px;
+    }
+    .hero__grid {
+      gap: 40px;
+    }
+    .hero__content {
+      width: auto;
+      flex: 1 0 0;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .hero {
+      padding: 48px 24px;
+    }
+    .hero__grid {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 32px;
+    }
+    .hero__title {
+      font-size: 44px;
+      line-height: 46px;
+      letter-spacing: -2px;
+    }
+  }
+</style>

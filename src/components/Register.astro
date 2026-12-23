@@ -1,0 +1,193 @@
+<section class="register" id="inscripcion">
+  <div class="register__grid">
+    <div class="register__intro">
+      <p class="eyebrow eyebrow--on-dark">04 / INSCRIPCIÓN</p>
+      <h2 class="register__title">Apúntate a la<br />primera jornada</h2>
+      <p class="register__body">
+        La inscripción es gratuita. Déjanos tu nombre y correo para recibir
+        información sobre el encuentro.
+      </p>
+    </div>
+
+    <form class="register__form" action="#" method="post">
+      <h3 class="register__form-title">Inscripción gratuita</h3>
+      <p class="register__form-hint">* Campos obligatorios</p>
+
+      <div class="register__field">
+        <label class="register__label" for="nombre">Nombre y apellidos *</label>
+        <input
+          class="register__input"
+          type="text"
+          id="nombre"
+          name="nombre"
+          placeholder="Ej.: Ana García"
+          autocomplete="name"
+          required
+        />
+      </div>
+
+      <div class="register__field">
+        <label class="register__label" for="correo">Correo electrónico *</label>
+        <input
+          class="register__input"
+          type="email"
+          id="correo"
+          name="correo"
+          placeholder="Ej.: ana@ejemplo.com"
+          autocomplete="email"
+          required
+        />
+      </div>
+
+      <button type="submit" class="btn btn--accent register__submit">
+        Enviar inscripción
+        <img class="btn__icon" src="/assets/arrow-right.svg" alt="" aria-hidden="true" />
+      </button>
+
+      <p class="register__form-note">
+        Usaremos tu correo para comunicarnos contigo sobre esta jornada.
+      </p>
+    </form>
+  </div>
+</section>
+
+<style>
+  .register {
+    background-color: var(--sds-bg-brand-deep);
+    padding: 72px var(--sds-page-padding);
+    color: var(--sds-text-on-dark);
+  }
+
+  .register__grid {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+  }
+
+  .register__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 460px;
+    flex-shrink: 0;
+  }
+
+  .register__title {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 50px;
+    letter-spacing: -2px;
+    color: var(--sds-text-on-dark);
+  }
+
+  .register__body {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 27px;
+    color: var(--sds-text-muted-light);
+  }
+
+  .register__form {
+    background-color: var(--sds-bg-white);
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    flex: 1 0 0;
+    min-width: 0;
+  }
+
+  .register__form-title {
+    font-size: 25px;
+    font-weight: 800;
+    line-height: 33px;
+    color: var(--sds-text-on-light);
+  }
+
+  .register__form-hint {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--sds-text-muted-dark);
+    margin-top: -8px;
+  }
+
+  .register__field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .register__label {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--sds-text-on-light);
+  }
+
+  .register__input {
+    background-color: var(--sds-bg-white);
+    border: 1px solid var(--sds-border-input);
+    border-radius: 4px;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1;
+    color: var(--sds-text-on-light);
+    width: 100%;
+    transition:
+      border-color 0.2s var(--ease),
+      box-shadow 0.2s var(--ease);
+  }
+
+  .register__input::placeholder {
+    color: var(--sds-text-muted-dark);
+    opacity: 1;
+  }
+
+  .register__input:focus {
+    outline: none;
+    border-color: var(--sds-brand-text);
+    box-shadow: 0 0 0 3px rgba(183, 41, 137, 0.15);
+  }
+
+  .register__submit {
+    width: 100%;
+    border-color: var(--sds-brand-tertiary);
+  }
+
+  .register__form-note {
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--sds-text-muted-dark);
+  }
+
+  @media (max-width: 1100px) {
+    .register {
+      padding: 72px 40px;
+    }
+    .register__grid {
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .register {
+      padding: 48px 24px;
+    }
+    .register__grid {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 32px;
+    }
+    .register__intro {
+      width: auto;
+    }
+    .register__title {
+      font-size: 36px;
+      line-height: 40px;
+      letter-spacing: -1.5px;
+    }
+  }
+</style>

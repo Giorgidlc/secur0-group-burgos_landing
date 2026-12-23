@@ -1,0 +1,128 @@
+---
+const datos = [
+  { icon: '/assets/icon-fecha.svg', label: 'FECHA', value: '13 de enero 2027' },
+  { icon: '/assets/icon-hora.svg', label: 'HORA', value: '17:30h' },
+  {
+    icon: '/assets/icon-lugar.svg',
+    label: 'LUGAR',
+    value: 'La Estación de la ciencia y la tecnología',
+    link: 'https://maps.app.goo.gl/Dh56XLSSs7FWWzbF6',
+    linkLabel: 'Cómo llegar',
+  },
+];
+---
+
+<section class="infobar" aria-label="Fecha, hora y lugar">
+  <div class="infobar__grid">
+    {
+      datos.map((dato) => (
+        <div class="infobar__card">
+          <img class="infobar__icon" src={dato.icon} alt="" aria-hidden="true" />
+          <div class="infobar__detail">
+            <p class="infobar__label">{dato.label}</p>
+            <p class="infobar__value">{dato.value}</p>
+            {dato.link && (
+              <a href={dato.link} class="infobar__link" target="_blank" rel="noopener">
+                {dato.linkLabel}
+                <img class="infobar__link-icon" src="/assets/arrow-right.svg" alt="" aria-hidden="true" />
+              </a>
+            )}
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .infobar {
+    background-color: var(--sds-bg-light);
+    padding: 30px var(--sds-page-padding);
+  }
+
+  .infobar__grid {
+    display: flex;
+    align-items: stretch;
+    gap: 20px;
+  }
+
+  .infobar__card {
+    background-color: var(--sds-bg-white);
+    border: 1px solid var(--sds-border-light);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 15px 24px;
+    flex: 1 0 0;
+    min-width: 0;
+  }
+
+  .infobar__icon {
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+  }
+
+  .infobar__detail {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+  }
+
+  .infobar__label {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 1.7px;
+    color: var(--sds-brand-text);
+    white-space: nowrap;
+  }
+
+  .infobar__value {
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 24px;
+    color: var(--sds-text-on-light);
+  }
+
+  .infobar__link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 0.4px;
+    color: var(--sds-brand-text);
+    text-decoration: none;
+    transition: color 0.2s var(--ease);
+  }
+
+  .infobar__link:hover {
+    color: var(--sds-brand-tertiary);
+    text-decoration: underline;
+  }
+
+  .infobar__link-icon {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1100px) {
+    .infobar {
+      padding: 30px 40px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .infobar {
+      padding: 24px;
+    }
+    .infobar__grid {
+      flex-direction: column;
+    }
+  }
+</style>

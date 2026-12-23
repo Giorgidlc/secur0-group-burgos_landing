@@ -1,0 +1,131 @@
+---
+const organizers = [
+  { num: '01', name: 'Jorge De León', org: 'Secur0 Group Burgos' },
+  { num: '02', name: 'Mario Pérez', org: 'Secur0 Group Burgos' },
+];
+---
+
+<section class="organizers" id="organizacion">
+  <div class="organizers__grid">
+    <div class="organizers__intro">
+      <p class="eyebrow eyebrow--on-light">03 / ORGANIZACIÓN</p>
+      <h2 class="organizers__title">Quién organiza</h2>
+    </div>
+
+    <div class="organizers__cards">
+      {
+        organizers.map((person) => (
+          <article class="organizers__card">
+            <p class="organizers__card-label">{`COORDINACIÓN / ${person.num}`}</p>
+            <h3 class="organizers__card-name">{person.name}</h3>
+            <p class="organizers__card-org">{person.org}</p>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .organizers {
+    background-color: var(--sds-bg-light);
+    padding: 65px var(--sds-page-padding);
+    color: var(--sds-text-on-light);
+  }
+
+  .organizers__grid {
+    display: flex;
+    align-items: center;
+    gap: 44px;
+  }
+
+  .organizers__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 360px;
+    flex-shrink: 0;
+    padding-bottom: 6px;
+  }
+
+  .organizers__title {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 50px;
+    letter-spacing: -2px;
+    color: var(--sds-text-on-light);
+  }
+
+  .organizers__cards {
+    display: flex;
+    align-items: stretch;
+    gap: 44px;
+    flex: 1 0 0;
+    min-width: 0;
+  }
+
+  .organizers__card {
+    background-color: var(--sds-bg-white);
+    border: 1px solid var(--sds-border-light);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px 24px;
+    flex: 1 0 0;
+    min-width: 0;
+  }
+
+  .organizers__card-label {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 1.7px;
+    color: var(--sds-brand-text);
+    white-space: nowrap;
+  }
+
+  .organizers__card-name {
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 30px;
+    color: var(--sds-text-on-light);
+  }
+
+  .organizers__card-org {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 23px;
+    color: var(--sds-text-muted-dark);
+  }
+
+  @media (max-width: 1100px) {
+    .organizers {
+      padding: 65px 40px;
+    }
+    .organizers__grid {
+      gap: 32px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .organizers {
+      padding: 48px 24px;
+    }
+    .organizers__grid {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 32px;
+    }
+    .organizers__intro {
+      width: auto;
+    }
+    .organizers__title {
+      font-size: 36px;
+      line-height: 40px;
+      letter-spacing: -1.5px;
+    }
+    .organizers__cards {
+      flex-direction: column;
+    }
+  }
+</style>

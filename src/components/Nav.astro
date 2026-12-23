@@ -1,0 +1,99 @@
+---
+const navLinks = [
+  { label: 'El evento', href: '#evento' },
+  { label: 'Programa', href: '#programa' },
+  { label: 'Preguntas frecuentes', href: '#faq' },
+];
+---
+
+<header class="nav">
+  <div class="nav__inner">
+    <a href="#top" class="nav__logo" aria-label="Secur0 Group Burgos — inicio">
+      <img src="/assets/logo.svg" alt="Secur0 Group Burgos" width="220" height="13.325" />
+    </a>
+
+    <nav class="nav__links" aria-label="Navegación principal">
+      {
+        navLinks.map((link) => (
+          <a class="nav__link" href={link.href}>
+            {link.label}
+          </a>
+        ))
+      }
+    </nav>
+
+    <a href="#inscripcion" class="btn btn--accent nav__cta">
+      Inscribirme
+      <img class="btn__icon" src="/assets/arrow-down.svg" alt="" aria-hidden="true" />
+    </a>
+  </div>
+</header>
+
+<style>
+  .nav {
+    background-color: var(--sds-bg-deep);
+    padding: 20px var(--sds-page-padding);
+  }
+
+  .nav__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .nav__logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .nav__logo img {
+    width: 220px;
+    height: 13.325px;
+  }
+
+  .nav__links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    white-space: nowrap;
+  }
+
+  .nav__link {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 20px;
+    color: var(--sds-text-muted-light);
+    transition: color 0.2s var(--ease);
+  }
+
+  .nav__link:hover {
+    color: var(--sds-text-on-dark);
+  }
+
+  .nav__cta {
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 1100px) {
+    .nav {
+      padding: 20px 40px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .nav__links {
+      display: none;
+    }
+    .nav__cta {
+      display: none;
+    }
+  }
+
+  @media (max-width: 480px) {
+    .nav {
+      padding: 20px 24px;
+    }
+  }
+</style>

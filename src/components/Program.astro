@@ -1,0 +1,255 @@
+---
+/* Patrón de diagonales: 8 bandas #27282d sobre base #991b61.
+   left/top/width calculados a partir de la geometría del archivo de Figma. */
+const bands = [
+  { left: -638.27, top: -84.81, width: 1495.407 },
+  { left: -344.91, top: 93.9, width: 1343.663 },
+  { left: -318.71, top: 319.13, width: 1631.837 },
+  { left: -139.58, top: 471.92, width: 1759 },
+  { left: 11.11, top: 556.06, width: 2080.359 },
+  { left: 646.22, top: 552.65, width: 1607.961 },
+  { left: 1125.79, top: 751.25, width: 1042.624 },
+  { left: 1377.41, top: 878.1, width: 1076.889 },
+];
+
+const agenda = [
+  {
+    num: '01',
+    title: 'Bienvenida y presentación',
+    body: 'Mario Pérez y Jorge De León presentan la jornada y cuentan por qué quieren crear un punto de encuentro técnico en Burgos.',
+    duration: '15 min',
+  },
+  {
+    num: '02',
+    title: 'Qué es Secur0 Group Burgos',
+    body: 'Una comunidad abierta, gratuita y colaborativa. Hablaremos del marco legal y de las buenas prácticas del hacking ético.',
+    duration: '15 min',
+  },
+  {
+    num: '03',
+    title: 'Actividades y hoja de ruta',
+    body: 'Talleres, charlas abiertas y grupos de estudio. También recogeremos las ideas de quienes asistan.',
+    duration: '15 min',
+  },
+  {
+    num: '04',
+    title: 'Taller de iniciación con retos CTF',
+    body: 'Resolveremos retos básicos guiados en entornos gratuitos y controlados de Secur0 y DockerLabs para entender cómo se identifican y corrigen vulnerabilidades de forma segura.',
+    duration: '60 min',
+    featured: true,
+  },
+  {
+    num: '05',
+    title: 'Cierre, dudas y puesta en común',
+    body: 'Compartiremos lo aprendido y resolveremos las preguntas que queden.',
+    duration: '15 min',
+  },
+];
+---
+
+<section class="program" id="programa">
+  <div class="program__pattern" aria-hidden="true">
+    {
+      bands.map((band) => (
+        <div
+          class="program__band"
+          style={`left:${band.left}px;top:${band.top}px;width:${band.width}px`}
+        />
+      ))
+    }
+  </div>
+
+  <div class="program__inner">
+    <div class="program__intro">
+      <p class="eyebrow eyebrow--on-dark">02 / PROGRAMA</p>
+      <h2 class="program__title">Dos horas para<br />aprender en grupo</h2>
+      <p class="program__body">
+        De la presentación de la comunidad a un taller guiado de iniciación.
+      </p>
+      <a href="#inscripcion" class="btn btn--accent program__cta">
+        Inscribirme
+        <img class="btn__icon" src="/assets/arrow-down.svg" alt="" aria-hidden="true" />
+      </a>
+    </div>
+
+    <div class="program__agenda">
+      {
+        agenda.map((item) => (
+          <article class:list={['program__card', { 'program__card--featured': item.featured }]}>
+            <p class="program__card-num">{item.num}</p>
+            <div class="program__card-body">
+              <h3 class="program__card-title">{item.title}</h3>
+              <p class="program__card-text">{item.body}</p>
+            </div>
+            <span class="program__card-duration">{item.duration}</span>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .program {
+    position: relative;
+    background-color: var(--sds-bg-default);
+    padding: 76px var(--sds-page-padding);
+    color: var(--sds-text-on-dark);
+    overflow: hidden;
+  }
+
+  .program__pattern {
+    position: absolute;
+    top: -25.16px;
+    left: -61px;
+    width: 1561px;
+    height: 878px;
+    background-color: var(--sds-stripe);
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .program__band {
+    position: absolute;
+    height: 140px;
+    background-color: var(--sds-bg-default);
+    transform: rotate(-45deg);
+    transform-origin: center;
+  }
+
+  .program__inner {
+    position: relative;
+    background-color: var(--sds-bg-default);
+    padding: 32px;
+    display: flex;
+    align-items: flex-start;
+    gap: 72px;
+  }
+
+  .program__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 385px;
+    flex-shrink: 0;
+  }
+
+  .program__title {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 50px;
+    letter-spacing: -2px;
+    color: var(--sds-text-on-dark);
+  }
+
+  .program__body {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 27px;
+    color: var(--sds-text-muted-light);
+  }
+
+  .program__cta {
+    align-self: flex-start;
+    margin-top: 6px;
+  }
+
+  .program__agenda {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1 0 0;
+    min-width: 0;
+  }
+
+  .program__card {
+    border: 1px solid var(--sds-border-dark);
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 16px 18px;
+  }
+
+  .program__card--featured {
+    background-color: var(--sds-bg-brand-deep);
+    border-color: var(--sds-border-plum);
+  }
+
+  .program__card-num {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 1.7px;
+    color: var(--sds-pink-light);
+    flex-shrink: 0;
+  }
+
+  .program__card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    flex: 1 0 0;
+    min-width: 0;
+  }
+
+  .program__card-title {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 25px;
+    color: var(--sds-text-on-dark);
+  }
+
+  .program__card-text {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 23px;
+    color: var(--sds-text-muted-light);
+  }
+
+  .program__card-duration {
+    background-color: var(--sds-bg-deep);
+    padding: 5px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 18px;
+    color: var(--sds-text-on-dark);
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+
+  .program__card--featured .program__card-duration {
+    background-color: var(--sds-brand-tertiary);
+    color: var(--sds-bg-deep);
+  }
+
+  @media (max-width: 1100px) {
+    .program {
+      padding: 76px 40px;
+    }
+    .program__inner {
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .program {
+      padding: 48px 24px;
+    }
+    .program__inner {
+      flex-direction: column;
+      padding: 24px;
+      gap: 32px;
+    }
+    .program__intro {
+      width: auto;
+    }
+    .program__title {
+      font-size: 36px;
+      line-height: 40px;
+      letter-spacing: -1.5px;
+    }
+    .program__card {
+      flex-wrap: wrap;
+    }
+  }
+</style>

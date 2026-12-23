@@ -1,0 +1,153 @@
+---
+const cards = [
+  {
+    num: '01',
+    title: 'Si estás empezando',
+    body: 'No necesitas experiencia previa. El taller de retos CTF es de iniciación y se realiza paso a paso en entornos controlados.',
+  },
+  {
+    num: '02',
+    title: 'Si ya tienes experiencia',
+    body: 'Comparte lo que sabes, practica en grupo y conoce a otras personas interesadas en la ciberseguridad en Burgos.',
+  },
+];
+---
+
+<section class="about" id="evento">
+  <div class="about__grid">
+    <div class="about__intro">
+      <p class="eyebrow eyebrow--on-light">01 / EL ENCUENTRO</p>
+      <h2 class="about__title">Ciberseguridad<br />en comunidad</h2>
+      <p class="about__body">
+        Secur0 Group Burgos es una iniciativa local, voluntaria y sin ánimo de
+        lucro para compartir conocimiento y despertar el interés por la
+        ciberseguridad.
+      </p>
+    </div>
+
+    <div class="about__cards">
+      {
+        cards.map((card) => (
+          <article class="about__card">
+            <p class="about__card-num">{card.num}</p>
+            <div class="about__card-body">
+              <h3 class="about__card-title">{card.title}</h3>
+              <p class="about__card-text">{card.body}</p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .about {
+    background-color: var(--sds-bg-light);
+    padding: 64px var(--sds-page-padding);
+    color: var(--sds-text-on-light);
+  }
+
+  .about__grid {
+    display: flex;
+    align-items: flex-start;
+    gap: 76px;
+  }
+
+  .about__intro {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 456px;
+    flex-shrink: 0;
+  }
+
+  .about__title {
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 50px;
+    letter-spacing: -2px;
+    color: var(--sds-text-on-light);
+  }
+
+  .about__body {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 27px;
+    color: var(--sds-text-muted-dark);
+  }
+
+  .about__cards {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    flex: 1 0 0;
+    min-width: 0;
+  }
+
+  .about__card {
+    background-color: var(--sds-bg-white);
+    border: 1px solid var(--sds-border-brand);
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    padding: 20px 24px;
+  }
+
+  .about__card-num {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 18px;
+    letter-spacing: 1.7px;
+    color: var(--sds-brand-text);
+    flex-shrink: 0;
+  }
+
+  .about__card-body {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .about__card-title {
+    font-size: 18px;
+    font-weight: 800;
+    line-height: 27px;
+    color: var(--sds-text-on-light);
+  }
+
+  .about__card-text {
+    font-size: 15px;
+    font-weight: 400;
+    line-height: 23px;
+    color: var(--sds-text-muted-dark);
+  }
+
+  @media (max-width: 1100px) {
+    .about {
+      padding: 64px 40px;
+    }
+    .about__grid {
+      gap: 40px;
+    }
+  }
+
+  @media (max-width: 860px) {
+    .about {
+      padding: 48px 24px;
+    }
+    .about__grid {
+      flex-direction: column;
+      gap: 32px;
+    }
+    .about__intro {
+      width: auto;
+    }
+    .about__title {
+      font-size: 36px;
+      line-height: 40px;
+      letter-spacing: -1.5px;
+    }
+  }
+</style>

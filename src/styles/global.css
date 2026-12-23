@@ -1,0 +1,201 @@
+/* ============================================================
+   Secur0 Group Burgos — Landing "Primera jornada"
+   Design tokens + base styles (CSS puro, sin frameworks)
+   Fuente: Manrope (Regular 400 / Medium 500 / SemiBold 600 /
+   Bold 700 / ExtraBold 800)
+   Tokens extraídos verbatim del archivo de Figma.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap');
+
+/* ---------- Design tokens ---------- */
+:root {
+  /* Superficies */
+  --sds-bg-deep: #1b1c20; /* nav / footer */
+  --sds-bg-default: #27282d; /* secciones oscuras */
+  --sds-bg-light: #faf7f8; /* secciones claras */
+  --sds-bg-white: #ffffff; /* cards / formulario */
+  --sds-bg-neutral: #303030; /* botón "Ver programa" */
+  --sds-bg-plum: #751a61; /* marco del cartel */
+  --sds-bg-brand-deep: #440b37; /* sección inscripción / card destacada */
+
+  /* Acento magenta (brand) */
+  --sds-brand-tertiary: #d537b1; /* acento principal */
+  --sds-brand-text: #b72989; /* eyebrow sobre claro */
+  --sds-pink-light: #fa9be1; /* eyebrow sobre oscuro */
+  --sds-stripe: #991b61; /* franjas diagonales del programa */
+
+  /* Texto */
+  --sds-text-default: #1e1e1e; /* texto sobre claro (accordion) */
+  --sds-text-on-light: #27282d; /* títulos sobre claro */
+  --sds-text-muted-dark: #53505a; /* texto muted sobre claro */
+  --sds-text-on-dark: #ffffff;
+  --sds-text-muted-light: #e0d6df; /* texto muted sobre oscuro */
+
+  /* Bordes */
+  --sds-border-light: #e2d9e0; /* bordes en secciones claras */
+  --sds-border-dark: #47434a; /* bordes en secciones oscuras */
+  --sds-border-input: #90848d; /* bordes de inputs */
+  --sds-border-neutral: #949494; /* borde botón ghost */
+  --sds-border-brand: #b72989; /* borde cards "a quién va dirigida" */
+  --sds-border-plum: #751a61; /* borde aviso / card destacada */
+  --sds-border-accent: #912278; /* borde botón acento */
+
+  /* Tipografía */
+  --sds-font: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Métricas de layout */
+  --sds-page-padding: 120px;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Reset / base ---------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--sds-font);
+  font-weight: 400;
+  background-color: var(--sds-bg-light);
+  color: var(--sds-text-on-dark);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+summary {
+  font: inherit;
+  color: inherit;
+}
+
+/* ---------- Utilidades compartidas ---------- */
+
+/* Eyebrow técnico (ex. "01 / EL ENCUENTRO") */
+.eyebrow {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 18px;
+  letter-spacing: 1.7px;
+  text-transform: uppercase;
+  white-space: pre;
+}
+
+.eyebrow--on-dark {
+  color: var(--sds-pink-light);
+}
+
+.eyebrow--on-light {
+  color: var(--sds-brand-text);
+}
+
+.eyebrow--plum {
+  color: var(--sds-bg-plum);
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sds-space-200, 8px);
+  padding: 12px 18px;
+  border: 1px solid transparent;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn__icon {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.btn--accent {
+  background-color: var(--sds-brand-tertiary);
+  border-color: var(--sds-border-accent);
+  color: #fff;
+}
+
+.btn--accent:hover {
+  background-color: var(--sds-brand-text);
+  border-color: var(--sds-border-accent);
+}
+
+.btn--ghost {
+  background-color: var(--sds-bg-neutral);
+  border-color: var(--sds-border-neutral);
+  color: #fff;
+}
+
+.btn--ghost:hover {
+  background-color: #3a3a3a;
+  border-color: #b0b0b0;
+}
+
+/* ---------- Animación de entrada (respetando prefers-reduced-motion) ---------- */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .animate-in {
+    animation: fade-up 0.7s var(--ease) both;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
