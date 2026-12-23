@@ -2,7 +2,7 @@
   <div class="hero__grid">
     <div class="hero__content">
       <p class="eyebrow eyebrow--on-dark">{`BURGOS   /   ENCUENTRO 01`}</p>
-      <h1 class="hero__title">Primera jornada de<br />ciberseguridad</h1>
+      <h1 class="hero__title">Primera jornada de ciberseguridad</h1>
       <p class="hero__subtitle">
         Charlas y retos CTF guiados para aprender sobre ciberseguridad y
         conocer a la comunidad local.
@@ -87,8 +87,8 @@
   .hero__cartel {
     background-color: var(--sds-bg-plum);
     padding: 24px;
-    flex: 1 0 0;
-    min-width: 0;
+    aspect-ratio: 1 / 1;
+    width: 338px;
   }
 
   .hero__panel {
@@ -96,28 +96,32 @@
     padding: 16px;
     display: flex;
     flex-direction: column;
+    height: 100%;
   }
 
   .hero__art {
-    position: relative;
-    height: 338.16px;
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     overflow: hidden;
-    width: 100%;
+    margin-bottom: 0;
   }
 
   .hero__art img {
-    position: absolute;
-    left: 0;
-    top: -24px;
-    width: 434px;
-    height: 434px;
-    max-width: none;
+    display: block;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 0;
   }
 
   .hero__sep {
     background-color: var(--sds-border-light);
     height: 1px;
     width: 100%;
+    margin: 0;
+    padding: 0;
   }
 
   .hero__cartel-foot {
