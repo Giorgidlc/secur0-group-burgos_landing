@@ -1,3 +1,7 @@
+---
+const sitekey = import.meta.env.TURNSTILE_SITEKEY;
+---
+
 <section class="register" id="inscripcion">
   <div class="register__grid">
     <div class="register__intro">
@@ -9,7 +13,7 @@
       </p>
     </div>
 
-    <form class="register__form" action="#" method="post">
+    <form class="register__form" id="register-form" novalidate>
       <h3 class="register__form-title">Inscripción gratuita</h3>
       <p class="register__form-hint">* Campos obligatorios</p>
 
@@ -22,6 +26,7 @@
           name="nombre"
           placeholder="Ej.: Ana García"
           autocomplete="name"
+          maxlength="80"
           required
         />
       </div>
@@ -35,21 +40,139 @@
           name="correo"
           placeholder="Ej.: ana@ejemplo.com"
           autocomplete="email"
+          maxlength="254"
           required
         />
       </div>
 
-      <button type="submit" class="btn btn--accent register__submit">
+      <div class="register__field register__field--hidden" aria-hidden="true">
+        <label for="website">Web</label>
+        <input type="text" id="website" name="website" tabindex="-1" autocomplete="off" />
+      </div>
+
+      <div class="register__consent">
+        <label class="register__consent-label">
+          <input type="checkbox" id="consentimiento" name="consentimiento" required />
+          <span>
+            He leído y acepto la política de privacidad. Usaremos tu correo para la
+            gestión del evento y, si me das tu consentimiento, para futuros talleres.
+            Puedes darte de baja en cualquier momento.
+          </span>
+        </label>
+      </div>
+
+      <div
+        class="cf-turnstile"
+        data-sitekey={sitekey}
+        data-theme="light"
+      ></div>
+
+      <button type="submit" class="btn btn--accent register__submit" disabled>
         Enviar inscripción
         <img class="btn__icon" src="/assets/arrow-right.svg" alt="" aria-hidden="true" />
       </button>
 
-      <p class="register__form-note">
+      <p class="register__form-note" role="status" aria-live="polite" id="register-feedback">
         Usaremos tu correo para comunicarnos contigo sobre esta jornada.
       </p>
     </form>
   </div>
 </section>
+
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+
+<script is:inline>
+  (() => {
+    const form = document.getElementById('register-form');
+    const feedback = document.getElementById('register-feedback');
+    const submitBtn = form.querySelector('button[type="submit"]');
+    if (!form || !feedback || !submitBtn) return;
+
+    const defaultNote = feedback.textContent;
+    let noteId = 0;
+
+    const setFeedback = (message, tone) => {
+      feedback.textContent = message;
+      feedback.dataset.tone = tone;
+      feedback.classList.add('is-visible');
+    };
+
+    const resetFeedback = () => {
+      feedback.textContent = defaultNote;
+      delete feedback.dataset.tone;
+      feedback.classList.remove('is-visible');
+    };
+
+    const flags = () => ({
+      nombre: document.getElementById('nombre').value.trim(),
+      correo: document.getElementById('correo').value.trim(),
+      website: document.getElementById('website').value,
+      consentimiento: document.getElementById('consentimiento').checked,
+      'cf-turnstile-response':
+        (window.turnstile && window.turnstile.getResponse && window.turnstile.getResponse()) || '',
+    });
+
+    const flagsValid = (data) =>
+      Boolean(data.nombre) &&
+      Boolean(data.correo) &&
+      /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.correo) &&
+      Boolean(data.consentimiento) &&
+      Boolean(data['cf-turnstile-response']);
+
+    const honeypotEnabled = () => Boolean(flags().website);
+
+    const sendInscription = async (data) => {
+      const response = await fetch('/api/register', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify(data),
+      });
+
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(payload.error || 'No se pudo completar el registro.');
+      }
+      return payload;
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      resetFeedback();
+
+      const data = flags();
+
+      if (!flagsValid(data)) {
+        setFeedback('Revisa tus datos: nombre, correo y consentimiento son obligatorios.', 'error');
+        form.reportValidity?.();
+        return;
+      }
+
+      // Honeypot: same response as a successful registration but nothing is saved.
+      if (honeypotEnabled()) {
+        setFeedback('Mensaje enviado. Si es necesario, te contactaremos pronto.', 'success');
+        form.reset();
+        window.turnstile?.reset?.();
+        return;
+      }
+
+      submitBtn.disabled = true;
+
+      try {
+        await sendInscription(data);
+        form.reset();
+        setFeedback('Mensaje enviado. Si es necesario, te contactaremos pronto.', 'success');
+      } catch (error) {
+        setFeedback(
+          error instanceof Error ? ` ${error.message}` : 'No se pudo enviar el inscripción. Inténtalo de nuevo.',
+          'error',
+        );
+      } finally {
+        window.turnstile?.reset?.();
+        submitBtn.disabled = false;
+      }
+    });
+  })();
+</script>
 
 <style>
   .register {
@@ -118,6 +241,14 @@
     gap: 8px;
   }
 
+  .register__field--hidden {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
   .register__label {
     font-size: 16px;
     font-weight: 400;
@@ -151,9 +282,45 @@
     box-shadow: 0 0 0 3px rgba(183, 41, 137, 0.15);
   }
 
+  .register__consent {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .register__consent-label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 20px;
+    color: var(--sds-text-muted-dark);
+    cursor: pointer;
+  }
+
+  .register__consent-label input[type='checkbox'] {
+    margin-top: 2px;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    accent-color: var(--sds-brand-text);
+  }
+
+  .cf-turnstile {
+    display: flex;
+    justify-content: center;
+    min-height: 65px;
+  }
+
   .register__submit {
     width: 100%;
     border-color: var(--sds-brand-tertiary);
+  }
+
+  .register__submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
   }
 
   .register__form-note {
@@ -163,10 +330,19 @@
     color: var(--sds-text-muted-dark);
   }
 
+  .register__form-note[data-tone='error'] {
+    color: var(--sds-error-text, #b3261e);
+  }
+
+  .register__form-note[data-tone='success'] {
+    color: var(--sds-success-text, #1f7a3f);
+  }
+
   @media (max-width: 1100px) {
     .register {
       padding: 72px 40px;
     }
+
     .register__grid {
       gap: 40px;
     }
@@ -176,18 +352,20 @@
     .register {
       padding: 48px 24px;
     }
+
     .register__grid {
       flex-direction: column;
       align-items: stretch;
       gap: 32px;
     }
+
     .register__intro {
       width: auto;
     }
+
     .register__title {
       font-size: 36px;
       line-height: 40px;
-      letter-spacing: -1.5px;
     }
   }
 </style>
