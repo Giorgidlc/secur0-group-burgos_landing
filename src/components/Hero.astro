@@ -87,8 +87,8 @@
   .hero__cartel {
     background-color: var(--sds-bg-plum);
     padding: 24px;
-    aspect-ratio: 1 / 1;
-    width: 338px;
+    flex: 1 0 0;
+    min-width: 0;
   }
 
   .hero__panel {
@@ -96,24 +96,22 @@
     padding: 16px;
     display: flex;
     flex-direction: column;
-    height: 100%;
   }
 
   .hero__art {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    position: relative;
+    height: 338.16px;
     overflow: hidden;
-    margin-bottom: 0;
+    width: 100%;
   }
 
   .hero__art img {
-    display: block;
-    width: 100%;
-    height: auto;
-    margin: 0;
-    padding: 0;
+    position: absolute;
+    left: 0;
+    top: -24px;
+    width: 434px;
+    height: 434px;
+    max-width: none;
   }
 
   .hero__sep {
