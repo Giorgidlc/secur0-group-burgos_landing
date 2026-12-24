@@ -13,7 +13,13 @@ const sitekey = import.meta.env.TURNSTILE_SITEKEY;
       </p>
     </div>
 
-    <form class="register__form" id="register-form" novalidate>
+    <form
+      class="register__form"
+      id="register-form"
+      novalidate
+      autocomplete="off"
+      onsubmit="return false"
+    >
       <h3 class="register__form-title">Inscripción gratuita</h3>
       <p class="register__form-hint">* Campos obligatorios</p>
 
@@ -183,6 +189,14 @@ const sitekey = import.meta.env.TURNSTILE_SITEKEY;
     form.addEventListener('reset', () => {
       requestAnimationFrame(syncSubmitState);
     });
+
+    // Reset form state on pageshow (handles back/forward cache restoration)
+    window.addEventListener('pageshow', () => {
+      form.reset();
+      requestAnimationFrame(syncSubmitState);
+      window.turnstile?.reset?.();
+    });
+
     syncSubmitState();
 
     const sendInscription = async (data) => {
