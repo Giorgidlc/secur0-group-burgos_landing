@@ -66,19 +66,23 @@ const sitekey = import.meta.env.TURNSTILE_SITEKEY;
       </div>
 
       <button type="submit" class="btn btn--accent register__submit" disabled>
-        Enviar inscripción
+        <span class="register__btn-label">Enviar inscripción</span>
+        <span class="register__btn-spinner" aria-hidden="true"></span>
         <img class="btn__icon" src="/assets/arrow-right.svg" alt="" aria-hidden="true" />
       </button>
 
       <div
-        class="cf-turnstile"
-        data-sitekey={sitekey}
-        data-theme="light"
-      ></div>
-
-      <p class="register__form-note" role="status" aria-live="polite" id="register-feedback">
-        Usaremos tu correo para comunicarnos contigo sobre esta jornada.
-      </p>
+        class="register__status"
+        id="register-feedback"
+        role="status"
+        aria-live="polite"
+        data-tone="idle"
+      >
+        <span class="register__status-icon" aria-hidden="true"></span>
+        <span class="register__status-text">
+          Usaremos tu correo para comunicarnos contigo sobre esta jornada.
+        </span>
+      </div>
     </form>
   </div>
 </section>
@@ -89,22 +93,51 @@ const sitekey = import.meta.env.TURNSTILE_SITEKEY;
   (() => {
     const form = document.getElementById('register-form');
     const feedback = document.getElementById('register-feedback');
+    const feedbackText = feedback.querySelector('.register__status-text');
+    const feedbackIcon = feedback.querySelector('.register__status-icon');
     const submitBtn = form.querySelector('button[type="submit"]');
-    if (!form || !feedback || !submitBtn) return;
+    const btnLabel = submitBtn.querySelector('.register__btn-label');
+    if (!form || !feedback || !submitBtn || !btnLabel) return;
 
-    const defaultNote = feedback.textContent;
-    let noteId = 0;
+    const defaultNote = feedbackText.textContent.trim();
+
+    const setIcon = (tone) => {
+      if (tone === 'sending') {
+        feedbackIcon.innerHTML = '';
+        feedbackIcon.classList.add('is-spinner');
+      } else if (tone === 'success') {
+        feedbackIcon.classList.remove('is-spinner');
+        feedbackIcon.textContent = '✓';
+      } else if (tone === 'error') {
+        feedbackIcon.classList.remove('is-spinner');
+        feedbackIcon.textContent = '!';
+      } else {
+        feedbackIcon.classList.remove('is-spinner');
+        feedbackIcon.textContent = '';
+      }
+    };
 
     const setFeedback = (message, tone) => {
-      feedback.textContent = message;
       feedback.dataset.tone = tone;
-      feedback.classList.add('is-visible');
+      feedbackText.textContent = message;
+      setIcon(tone);
     };
 
     const resetFeedback = () => {
-      feedback.textContent = defaultNote;
-      delete feedback.dataset.tone;
-      feedback.classList.remove('is-visible');
+      feedback.dataset.tone = 'idle';
+      feedbackText.textContent = defaultNote;
+      setIcon('idle');
+    };
+
+    const setButtonLoading = (loading) => {
+      submitBtn.disabled = loading;
+      if (loading) {
+        submitBtn.dataset.loading = 'true';
+        btnLabel.textContent = 'Enviando…';
+      } else {
+        delete submitBtn.dataset.loading;
+        btnLabel.textContent = 'Enviar inscripción';
+      }
     };
 
     const flags = () => ({
@@ -130,7 +163,9 @@ const sitekey = import.meta.env.TURNSTILE_SITEKEY;
       Boolean(data.consentimiento);
 
     const syncSubmitState = () => {
-      submitBtn.disabled = !fieldsComplete(flags());
+      if (!submitBtn.dataset.loading) {
+        submitBtn.disabled = !fieldsComplete(flags());
+      }
     };
 
     const honeypotEnabled = () => Boolean(flags().website);
@@ -172,13 +207,18 @@ const sitekey = import.meta.env.TURNSTILE_SITEKEY;
 
       // Honeypot: same response as a successful registration but nothing is saved.
       if (honeypotEnabled()) {
+        setButtonLoading(true);
+        setFeedback('Enviando tu inscripción…', 'sending');
+        await new Promise((r) => setTimeout(r, 600));
         setFeedback('Mensaje enviado. Si es necesario, te contactaremos pronto.', 'success');
         form.reset();
         window.turnstile?.reset?.();
+        setButtonLoading(false);
         return;
       }
 
-      submitBtn.disabled = true;
+      setButtonLoading(true);
+      setFeedback('Enviando tu inscripción…', 'sending');
 
       try {
         await sendInscription(data);
@@ -186,12 +226,12 @@ const sitekey = import.meta.env.TURNSTILE_SITEKEY;
         setFeedback('Mensaje enviado. Si es necesario, te contactaremos pronto.', 'success');
       } catch (error) {
         setFeedback(
-          error instanceof Error ? ` ${error.message}` : 'No se pudo enviar el inscripción. Inténtalo de nuevo.',
+          error instanceof Error ? error.message : 'No se pudo enviar la inscripción. Inténtalo de nuevo.',
           'error',
         );
       } finally {
         window.turnstile?.reset?.();
-        submitBtn.disabled = false;
+        setButtonLoading(false);
       }
     });
   })();
@@ -253,7 +293,7 @@ const sitekey = import.meta.env.TURNSTILE_SITEKEY;
   .register__form-hint {
     font-size: 14px;
     font-weight: 400;
-    line-height: 20px;
+    line-height: 21px;
     color: var(--sds-text-muted-dark);
     margin-top: -8px;
   }
@@ -341,12 +381,6 @@ const sitekey = import.meta.env.TURNSTILE_SITEKEY;
     color: var(--sds-brand-tertiary);
   }
 
-  .cf-turnstile {
-    display: flex;
-    justify-content: center;
-    min-height: 65px;
-  }
-
   .register__submit {
     width: 100%;
     border-color: var(--sds-brand-tertiary);
@@ -357,20 +391,105 @@ const sitekey = import.meta.env.TURNSTILE_SITEKEY;
     cursor: not-allowed;
   }
 
-  .register__form-note {
-    font-size: 13px;
+  .register__submit[data-loading] {
+    opacity: 0.75;
+    cursor: wait;
+  }
+
+  .register__btn-label {
+    display: inline;
+  }
+
+  .register__btn-spinner {
+    display: none;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: register-spin 0.7s linear infinite;
+  }
+
+  .register__submit[data-loading] .register__btn-spinner {
+    display: inline-block;
+  }
+
+  .register__submit[data-loading] .btn__icon {
+    display: none;
+  }
+
+  @keyframes register-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .register__status {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-height: 24px;
+    font-size: 14px;
     font-weight: 400;
-    line-height: 20px;
+    line-height: 21px;
     color: var(--sds-text-muted-dark);
-    text-align: center;
+    transition:
+      color 0.2s var(--ease),
+      background-color 0.2s var(--ease);
   }
 
-  .register__form-note[data-tone='error'] {
-    color: var(--sds-error-text, #b3261e);
+  .register__status-icon {
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    margin-top: 1px;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1;
   }
 
-  .register__form-note[data-tone='success'] {
+  .register__status-icon.is-spinner::before {
+    content: '';
+    display: block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    border-radius: 50%;
+    animation: register-spin 0.7s linear infinite;
+  }
+
+  .register__status[data-tone='sending'] {
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 22px;
+    background-color: rgba(29, 78, 216, 0.08);
+    color: #1d4ed8;
+  }
+
+  .register__status[data-tone='success'] {
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 22px;
+    background-color: rgba(31, 122, 63, 0.1);
     color: var(--sds-success-text, #1f7a3f);
+  }
+
+  .register__status[data-tone='error'] {
+    padding: 14px 16px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 22px;
+    background-color: rgba(179, 38, 30, 0.08);
+    color: var(--sds-error-text, #b3261e);
   }
 
   @media (max-width: 1100px) {
