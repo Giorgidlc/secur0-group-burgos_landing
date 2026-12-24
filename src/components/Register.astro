@@ -72,6 +72,12 @@ const sitekey = import.meta.env.TURNSTILE_SITEKEY;
       </button>
 
       <div
+        class="cf-turnstile"
+        data-sitekey={sitekey}
+        data-theme="light"
+      ></div>
+
+      <div
         class="register__status"
         id="register-feedback"
         role="status"
@@ -379,6 +385,12 @@ const sitekey = import.meta.env.TURNSTILE_SITEKEY;
 
   .register__privacy-link:hover {
     color: var(--sds-brand-tertiary);
+  }
+
+  .cf-turnstile {
+    display: flex;
+    justify-content: center;
+    min-height: 65px;
   }
 
   .register__submit {
